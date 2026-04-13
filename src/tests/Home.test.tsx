@@ -4,7 +4,11 @@ import { AuthProvider } from '../contexts/AuthContext';
 import { CartProvider } from '../contexts/CartContext';
 import Home from '../pages/Home';
 
-function Providers(props) {
+interface ProvidersProps {
+  children: React.ReactNode;
+}
+
+function Providers(props: ProvidersProps): React.JSX.Element {
   return (
     <MemoryRouter>
       <AuthProvider>

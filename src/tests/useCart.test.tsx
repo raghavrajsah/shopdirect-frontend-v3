@@ -4,7 +4,11 @@ import { CartProvider } from '../contexts/CartContext';
 import useCart from '../hooks/useCart';
 import { mockProducts } from '../data/mockData';
 
-function Wrapper(props) {
+interface WrapperProps {
+  children: React.ReactNode;
+}
+
+function Wrapper(props: WrapperProps): React.JSX.Element {
   return React.createElement(CartProvider, null, props.children);
 }
 
