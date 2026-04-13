@@ -1,41 +1,42 @@
-# ShopDirect Frontend
+# ShopDirect Frontend (JavaScript)
 
-ShopDirect Frontend is a fake internal e-commerce app built with React, Vite, and plain JavaScript only. The codebase is intentionally realistic for a small-to-mid-sized legacy frontend team: shared objects flow through multiple layers, data shapes are a little inconsistent, and there are enough cross-file assumptions to make it a strong candidate for a future JavaScript-to-TypeScript migration.
+A React e-commerce frontend built with Vite. This is the **pre-migration baseline** — all JavaScript, no TypeScript.
 
-## Why this repo exists
+This repo serves as the migration target for the [ShopDirect Migration Orchestrator](https://github.com/raghavrajsah/shopdirect-migration). It represents a realistic legacy frontend codebase with ~44 JS/JSX files across components, pages, hooks, services, contexts, and utilities.
 
-- Demonstrate a believable JavaScript storefront before a TypeScript migration
-- Provide enough legacy patterns and implicit data contracts to make migration tooling useful
-- Stay runnable and readable instead of turning into a broken parody of bad code
+## Codebase characteristics
 
-## Tech stack
+- **44 JS/JSX files** across 10 directories
+- Untyped props and function parameters throughout
+- Shared domain objects (Product, CartItem, Order, User) passed across files without type validation
+- Inconsistent data shapes (e.g. `rating.count` vs `reviewCount`, `price` vs `pricing.base`)
+- No TypeScript configuration, no type definitions, no `@types` packages
+- Working app with mock data — `npm run dev` renders a functional e-commerce UI
 
-- React 18
-- React Router
-- Vite
-- Vitest + React Testing Library
-
-## Scripts
+## Running the app
 
 ```bash
 npm install
-npm run dev
+npm run dev     # start dev server
+npm test        # run tests (5 passing)
 ```
 
-Additional scripts:
+## Structure
 
-```bash
-npm run build
-npm run test
+```
+src/
+  components/   — 9 UI components (Navbar, ProductCard, CartDrawer, etc.)
+  pages/        — 6 page components (Home, Cart, Checkout, Profile, etc.)
+  hooks/        — 5 custom hooks (useCart, useAuth, useProducts, etc.)
+  services/     — 6 service modules (apiClient, productService, etc.)
+  contexts/     — 2 React contexts (CartContext, AuthContext)
+  utils/        — 5 utility functions (formatPrice, debounce, etc.)
+  constants/    — 2 constant files (routes, statuses)
+  data/         — 1 mock data file
+  tests/        — 6 test files
 ```
 
-## Legacy JavaScript Notes
+## Related repos
 
-This repo intentionally keeps everything in `.js` and `.jsx` files only.
-
-- There is no TypeScript anywhere
-- There is no `tsconfig.json`
-- There are no `@types/*` packages
-- There is no PropTypes usage
-
-Several parts of the app lean on implicit object shapes and loosely shared conventions. A future TypeScript migration is pending, and this codebase is designed to be a good internal demo for that workflow.
+- [Migration Orchestrator](https://github.com/raghavrajsah/shopdirect-migration) — the CLI tool that automates the JS→TS migration
+- [Migrated Frontend](https://github.com/raghavrajsah/shopdirect-frontend-v2) — the output after running the three-phase migration
