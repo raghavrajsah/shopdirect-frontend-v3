@@ -1,29 +1,47 @@
 import { createContext, useEffect, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import { buildCartItem, syncCart } from '../services/cartService';
+import type { CartItem, Product } from '../types';
 
-var CartContext = createContext(null);
+interface CartContextValue {
+  items: CartItem[];
+  isDrawerOpen: boolean;
+  lastAddedProductId: string | null;
+  addToCart: (product: Product, quantity?: number) => void;
+  updateQuantity: (productId: string, quantity: number) => void;
+  removeFromCart: (productId: string) => void;
+  clearCart: () => void;
+  openDrawer: () => void;
+  closeDrawer: () => void;
+}
+
+interface CartProviderProps {
+  children: ReactNode;
+}
+
+var CartContext = createContext<CartContextValue | null>(null);
 var CART_STORAGE_KEY = 'shopdirect-cart';
 
-export function CartProvider(props) {
+export function CartProvider(props: CartProviderProps) {
   var children = props.children;
-  var [items, setItems] = useState([]);
+  var [items, setItems] = useState<CartItem[]>([]);
   var [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  var [lastAddedProductId, setLastAddedProductId] = useState(null);
+  var [lastAddedProductId, setLastAddedProductId] = useState<string | null>(null);
   var hasHydrated = useRef(false);
 
-  function openDrawer() {
+  function openDrawer(): void {
     setIsDrawerOpen(true);
   }
 
-  function closeDrawer() {
+  function closeDrawer(): void {
     setIsDrawerOpen(false);
   }
 
-  function addToCart(product, quantity) {
-    var nextItem = buildCartItem(product, quantity || 1);
+  function addToCart(product: Product, quantity?: number): void {
+    var nextItem: CartItem = buildCartItem(product, quantity || 1);
 
-    setItems(function updateCart(currentItems) {
-      var existingItem = currentItems.find(function matchItem(item) {
+    setItems(function updateCart(currentItems: CartItem[]): CartItem[] {
+      var existingItem = currentItems.find(function matchItem(item: CartItem): boolean {
         return (item.productId || item.id) === nextItem.productId;
       });
 
@@ -31,7 +49,7 @@ export function CartProvider(props) {
         return currentItems.concat(nextItem);
       }
 
-      return currentItems.map(function mergeItem(item) {
+      return currentItems.map(function mergeItem(item: CartItem): CartItem {
         if ((item.productId || item.id) !== nextItem.productId) {
           return item;
         }
@@ -47,14 +65,14 @@ export function CartProvider(props) {
     setIsDrawerOpen(true);
   }
 
-  function updateQuantity(productId, quantity) {
+  function updateQuantity(productId: string, quantity: number): void {
     if (quantity <= 0) {
       removeFromCart(productId);
       return;
     }
 
-    setItems(function updateExistingItems(currentItems) {
-      return currentItems.map(function updateItem(item) {
+    setItems(function updateExistingItems(currentItems: CartItem[]): CartItem[] {
+      return currentItems.map(function updateItem(item: CartItem): CartItem {
         if ((item.productId || item.id) !== productId) {
           return item;
         }
@@ -67,15 +85,15 @@ export function CartProvider(props) {
     });
   }
 
-  function removeFromCart(productId) {
-    setItems(function filterItems(currentItems) {
-      return currentItems.filter(function removeItem(item) {
+  function removeFromCart(productId: string): void {
+    setItems(function filterItems(currentItems: CartItem[]): CartItem[] {
+      return currentItems.filter(function removeItem(item: CartItem): boolean {
         return (item.productId || item.id) !== productId;
       });
     });
   }
 
-  function clearCart() {
+  function clearCart(): void {
     setItems([]);
   }
 
@@ -83,7 +101,7 @@ export function CartProvider(props) {
     var storedCart = window.localStorage.getItem(CART_STORAGE_KEY);
 
     if (storedCart) {
-      setItems(JSON.parse(storedCart));
+      setItems(JSON.parse(storedCart) as CartItem[]);
     }
 
     hasHydrated.current = true;
