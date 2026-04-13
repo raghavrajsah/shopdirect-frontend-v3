@@ -39,4 +39,4 @@ src/
 ## Related repos
 
 - [Migration Orchestrator](https://github.com/raghavrajsah/shopdirect-migration) — the CLI tool that automates the JS→TS migration
-- [Migrated Frontend](https://github.com/raghavrajsah/shopdirect-frontend-v2) — the output after running the three-phase migration
+- [Migrated Frontend](https://github.com/raghavrajsah/shopdirect-frontend-migrated) — the output after running the three-phase migration
