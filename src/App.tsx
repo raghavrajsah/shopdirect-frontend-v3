@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -10,7 +11,7 @@ import OrderConfirmation from './pages/OrderConfirmation';
 import Profile from './pages/Profile';
 import { ROUTES } from './constants/routes';
 
-function App() {
+function App(): ReactElement {
   return (
     <div className="app-shell">
       <Navbar />
